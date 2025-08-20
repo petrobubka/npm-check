@@ -1,0 +1,26 @@
+name: Audit Another Repo
+
+on:
+  workflow_dispatch:   # manually triggerable
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Checkout Repo B instead of Repo A
+      - name: Checkout Repo B
+        uses: actions/checkout@v5
+        with:
+          repository: lhotari/action-upterm   # 👈 Replace with org/repo name
+
+      # Step 2: Setup Node
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      # Step 3: Install dependencies
+      - run: npm install
+
+      # Step 4: Run audit
+      - run: npm audit --audit-level=high
